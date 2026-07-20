@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Feature: Notifications -> Notification Center (EXAMPLE-1399 system notifications + EXAMPLE-1461 management).
+
+  This is the DETERMINISTIC, bell-side slice only: bell + four tabs, System-tab filtering, the
+  csv_import_done system event reaching the initiator's bell, and Clear-All. The WebSocket TOAST and
+  messenger (WA/TG) behaviours stay MANUAL (the framework has no WS-injection / inbound-message
+  simulation — see the class javadocs and the handoff). DO NOT add toast/WS tests here without that
+  infrastructure; a flaky/fabricated toast test is worse than an honest manual TC.
+
+  parallel="classes": classes run concurrently, methods within a class run serially. SAFE because
+  notifications are PER-USER: each class owns a unique session user (BaseFeatureUiTest) and only ever
+  triggers/reads/clears THAT user's notifications, so two classes never touch the same bell state.
+  Within a class a @BeforeMethod resets the recipient's notifications so methods are order-independent.
+
+  Notifications are gated by NO backend feature flag, so the suite is environment-agnostic; pin STAGE
+  (where the demo admin resolves and these tests were verified green):
+    mvn test -pl autotests -DsuiteXmlFile=testng-notifications.xml -Dheadless=true \
+      -DbaseUrl=https://app.stage.example.com \
+      -DapiBaseUrl=https://api.stage.example.com -DthreadCount=6
+-->
+<suite name="Feature: Notifications" parallel="classes" thread-count="6">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+        <listener class-name="io.example.qa.listeners.RetryTransformer"/>
+        <listener class-name="io.example.qa.listeners.ParallelismConfigurator"/>
+    </listeners>
+    <test name="Notification Center">
+        <packages>
+            <package name="io.example.qa.ui.notifications"/>
+        </packages>
+    </test>
+</suite>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Feature: Progressive Dialer -> Settings (EXAMPLE-2054 configure + EXAMPLE-2056 error handling).
+
+  parallel="classes": classes run concurrently, methods within a class run serially. This is
+  SAFE on the GLOBAL settings singleton (/admin/dialer-settings, CHECK id=1) because the suite is
+  partitioned so that ONLY ProgressiveDialerSettingsMutationTest reads/writes the persisted value
+  (its methods are serial within the class, and it snapshots+restores the baseline). Every other
+  class is value-agnostic: validation/navigation/access tests type-without-saving and call
+  ensureMasterOn() locally, so they never depend on, nor race, the persisted singleton.
+
+  The feature is gated behind a backend feature toggle that is ON only on STAGE — pin the stage URLs:
+    mvn test -pl autotests -DsuiteXmlFile=testng-progressivedialer.xml -Dheadless=true \
+      -DbaseUrl=https://app.stage.example.com \
+      -DapiBaseUrl=https://api.stage.example.com -DthreadCount=6
+-->
+<suite name="Feature: Progressive Dialer Settings" parallel="classes" thread-count="6">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+        <listener class-name="io.example.qa.listeners.RetryTransformer"/>
+        <listener class-name="io.example.qa.listeners.ParallelismConfigurator"/>
+    </listeners>
+    <test name="Progressive Dialer Settings">
+        <packages>
+            <package name="io.example.qa.ui.progressivedialer"/>
+        </packages>
+    </test>
+</suite>

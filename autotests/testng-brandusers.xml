@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Feature: Brand → Brand Users (EXAMPLE-198 … EXAMPLE-242) — runs EVERY class in the
+  io.example.qa.ui.brandusers package, in PARALLEL by class. Each class owns one Chrome session
+  (BaseBrandUsersUiTest) and seeds its own host brand + source-system users, so parallel-by-class = N
+  browsers at once.
+  Activated by the Maven flag:   mvn test -Dbrandusers   (see the `brandusers` profile in pom.xml).
+  thread-count is a CEILING: ParallelismConfigurator caps it to (CPU cores - 1) unless -DthreadCount=N
+  is given. Run headless for parallel:  mvn test -Dbrandusers -Dheadless=true -DthreadCount=6
+-->
+<suite name="Feature: Brand — Brand Users (parallel by class)" parallel="classes" thread-count="10">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+        <!-- retry each failed test once (-DretryCount=0 to disable) -->
+        <listener class-name="io.example.qa.listeners.RetryTransformer"/>
+        <!-- cap thread-count to (cores-1); -DthreadCount=N overrides -->
+        <listener class-name="io.example.qa.listeners.ParallelismConfigurator"/>
+    </listeners>
+    <test name="Brand Users">
+        <packages>
+            <package name="io.example.qa.ui.brandusers"/>
+        </packages>
+    </test>
+</suite>

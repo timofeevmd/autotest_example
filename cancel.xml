@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="P2 Cancel" verbose="1">
+  <listeners><listener class-name="io.example.qa.listeners.TestReportListener"/></listeners>
+  <test name="P2 Cancel/Close">
+    <classes>
+      <class name="io.example.qa.ui.users.UserCreateCancelTest"/>
+      <class name="io.example.qa.ui.users.UserProfileCloseTest"/>
+      <class name="io.example.qa.ui.users.UserEditCancelTest"/>
+      <class name="io.example.qa.ui.users.ChangePasswordCancelTest"/>
+    </classes>
+  </test>
+</suite>

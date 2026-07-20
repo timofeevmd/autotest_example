@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Feature: Leads page — Lead Profile (EXAMPLE-2037/2044/2045/2046/2047/2083) + Messenger states (EXAMPLE-2055)
+  + Error handling (EXAMPLE-2053). Run:
+      mvn test -DsuiteXmlFile=testng-leadsprofile.xml -Dheadless=true -DthreadCount=6
+  One Chrome per class (unique brand+agent+manager+LQ+RE fixture); leads accumulate (no DELETE).
+-->
+<suite name="Leads Profile Suite" verbose="1" parallel="classes" thread-count="6">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+        <listener class-name="io.example.qa.listeners.RetryTransformer"/>
+        <listener class-name="io.example.qa.listeners.ParallelismConfigurator"/>
+    </listeners>
+    <test name="Leads Profile">
+        <classes>
+            <class name="io.example.qa.ui.leads.AgentLeadProfileTest"/>
+            <class name="io.example.qa.ui.leads.ManagerLeadProfileTest"/>
+            <class name="io.example.qa.ui.leads.AdminLeadProfileTest"/>
+            <class name="io.example.qa.ui.leads.AgentAssignLeadTest"/>
+            <class name="io.example.qa.ui.leads.AgentUnassignLeadTest"/>
+            <class name="io.example.qa.ui.leads.AgentLeadsListTest"/>
+            <class name="io.example.qa.ui.leads.LeadProfileUnauthTest"/>
+            <class name="io.example.qa.ui.leads.AgentLeadChatTest"/>
+            <class name="io.example.qa.ui.leads.ManagerLeadChatTest"/>
+            <class name="io.example.qa.ui.leads.AdminLeadChatTest"/>
+            <class name="io.example.qa.ui.leads.LeadErrorScreenTest"/>
+            <class name="io.example.qa.ui.leads.AgentLeadStatusTest"/>
+            <class name="io.example.qa.ui.leads.ManagerLeadStatusTest"/>
+            <class name="io.example.qa.ui.leads.AdminLeadStatusTest"/>
+            <class name="io.example.qa.ui.leads.AgentLeadCallTest"/>
+            <class name="io.example.qa.ui.leads.ManagerLeadCallTest"/>
+            <class name="io.example.qa.ui.leads.AdminLeadCallTest"/>
+        </classes>
+    </test>
+</suite>

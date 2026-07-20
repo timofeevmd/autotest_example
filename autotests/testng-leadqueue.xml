@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Feature: Lead Queue (EXAMPLE-959 + EXAMPLE-1086/1087/1088/1094/1406). Run in parallel (one Chrome per UI
+  class; the API CRUD class needs no browser):
+      mvn test -Dleadqueue
+  Add -Dheadless=true for CI; thread-count is a ceiling capped by ParallelismConfigurator unless
+  -DthreadCount=N is given.
+-->
+<suite name="Lead Queue Suite" verbose="1" parallel="classes" thread-count="6">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+        <listener class-name="io.example.qa.listeners.RetryTransformer"/>
+        <listener class-name="io.example.qa.listeners.ParallelismConfigurator"/>
+    </listeners>
+    <test name="Lead Queue">
+        <classes>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueApiCrudTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueuesTableTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueCreateTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueEditTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueDeleteTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueFilterTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueLifecycleTest"/>
+        </classes>
+    </test>
+</suite>

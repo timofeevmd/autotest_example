@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  Default suite. Explicit class list so individual classes can be toggled on/off:
+  comment out a <class .../> line to disable that class for a run.
+  To run the WHOLE Users feature in parallel instead, use:  mvn test -Dusers
+-->
+<!--
+  All classes run in PARALLEL (one Chrome each). thread-count below is a CEILING:
+  ParallelismConfigurator caps it to (CPU cores - 1) at run time unless -DthreadCount=N is given,
+  so the suite stays stable on a small CI runner and scales up on a powerful agent.
+-->
+<suite name="CRM UI Suite" verbose="1" parallel="classes" thread-count="8">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+        <!-- retry each failed test once (-DretryCount=0 to disable) -->
+        <listener class-name="io.example.qa.listeners.RetryTransformer"/>
+        <!-- cap thread-count to (cores-1); -DthreadCount=N overrides -->
+        <listener class-name="io.example.qa.listeners.ParallelismConfigurator"/>
+    </listeners>
+    <test name="Authentication">
+        <classes>
+            <class name="io.example.qa.ui.login.LoginTest"/>
+            <class name="io.example.qa.ui.login.CreatedUserLoginTest"/>
+        </classes>
+    </test>
+    <test name="Users">
+        <classes>
+            <class name="io.example.qa.ui.users.UsersListTest"/>
+            <class name="io.example.qa.ui.users.UsersAccessTest"/>
+            <class name="io.example.qa.ui.users.UsersFilterTest"/>
+            <class name="io.example.qa.ui.users.UserCreateTest"/>
+            <class name="io.example.qa.ui.users.UserCreateValidationTest"/>
+            <class name="io.example.qa.ui.users.UserCreateCancelTest"/>
+            <class name="io.example.qa.ui.users.UserReadTest"/>
+            <class name="io.example.qa.ui.users.UserProfileCloseTest"/>
+            <class name="io.example.qa.ui.users.UserEditTest"/>
+            <class name="io.example.qa.ui.users.UserEditCancelTest"/>
+            <class name="io.example.qa.ui.users.UserDeleteTest"/>
+            <class name="io.example.qa.ui.users.UserPasswordTest"/>
+            <class name="io.example.qa.ui.users.ChangePasswordValidationTest"/>
+            <class name="io.example.qa.ui.users.ChangePasswordCancelTest"/>
+        </classes>
+    </test>
+    <test name="Brands">
+        <classes>
+            <class name="io.example.qa.ui.brands.BrandsListTest"/>
+            <class name="io.example.qa.ui.brands.BrandAccessTest"/>
+            <class name="io.example.qa.ui.brands.BrandCreateTest"/>
+            <class name="io.example.qa.ui.brands.BrandNameValidationTest"/>
+            <class name="io.example.qa.ui.brands.BrandCreateCancelTest"/>
+            <class name="io.example.qa.ui.brands.BrandEditTest"/>
+            <class name="io.example.qa.ui.brands.BrandEditCancelTest"/>
+            <class name="io.example.qa.ui.brands.BrandDeleteTest"/>
+        </classes>
+    </test>
+    <test name="Statuses">
+        <classes>
+            <class name="io.example.qa.ui.statuses.StatusesListTest"/>
+            <class name="io.example.qa.ui.statuses.StatusAccessTest"/>
+            <class name="io.example.qa.ui.statuses.StatusCreateTest"/>
+            <class name="io.example.qa.ui.statuses.StatusNameValidationTest"/>
+            <class name="io.example.qa.ui.statuses.StatusCreateCancelTest"/>
+            <class name="io.example.qa.ui.statuses.StatusEditTest"/>
+            <class name="io.example.qa.ui.statuses.StatusEditCancelTest"/>
+            <class name="io.example.qa.ui.statuses.StatusDeleteTest"/>
+            <class name="io.example.qa.ui.statuses.StatusSearchTest"/>
+            <class name="io.example.qa.ui.statuses.StatusSortTest"/>
+        </classes>
+    </test>
+    <test name="Webhooks">
+        <classes>
+            <class name="io.example.qa.ui.webhooks.WebhooksListTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookCreateTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookValidationTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookEditTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookDeleteTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookFilterTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookTestIntegrationTest"/>
+            <class name="io.example.qa.ui.webhooks.WebhookToggleTest"/>
+        </classes>
+    </test>
+    <test name="VoIP Settings">
+        <classes>
+            <class name="io.example.qa.ui.voip.SipTrunksListTest"/>
+            <class name="io.example.qa.ui.voip.SipTrunkCreateTest"/>
+            <class name="io.example.qa.ui.voip.SipTrunkNameValidationTest"/>
+            <class name="io.example.qa.ui.voip.SipTrunkEditTest"/>
+            <class name="io.example.qa.ui.voip.SipTrunkToggleTest"/>
+            <class name="io.example.qa.ui.voip.SipTrunkDeleteTest"/>
+            <class name="io.example.qa.ui.voip.SipTrunkFilterTest"/>
+        </classes>
+    </test>
+    <test name="Brand Users">
+        <classes>
+            <class name="io.example.qa.ui.brandusers.BrandUsersListTest"/>
+            <class name="io.example.qa.ui.brandusers.BrandUsersEmptyTest"/>
+            <class name="io.example.qa.ui.brandusers.BrandUserSearchTest"/>
+            <class name="io.example.qa.ui.brandusers.BrandUserFilterTest"/>
+            <class name="io.example.qa.ui.brandusers.BrandUserMapTest"/>
+            <class name="io.example.qa.ui.brandusers.BrandUserRemapTest"/>
+            <class name="io.example.qa.ui.brandusers.BrandUserUnmapTest"/>
+        </classes>
+    </test>
+    <test name="Integration Settings">
+        <classes>
+            <class name="io.example.qa.ui.integrationsettings.IntegrationSettingsViewTest"/>
+            <class name="io.example.qa.ui.integrationsettings.GenerateApiKeyTest"/>
+        </classes>
+    </test>
+    <test name="Rule Engine">
+        <classes>
+            <class name="io.example.qa.ui.ruleengine.RuleEngineTableTest"/>
+            <class name="io.example.qa.ui.ruleengine.StatusRuleCreateTest"/>
+            <class name="io.example.qa.ui.ruleengine.StatusRuleOptionsTest"/>
+            <class name="io.example.qa.ui.ruleengine.StatusFormBehaviorTest"/>
+            <class name="io.example.qa.ui.ruleengine.RankingRuleCreateTest"/>
+            <class name="io.example.qa.ui.ruleengine.RankingRuleOptionsTest"/>
+            <class name="io.example.qa.ui.ruleengine.LeadQueueRuleTest"/>
+            <class name="io.example.qa.ui.ruleengine.QueueRuleOptionsTest"/>
+            <class name="io.example.qa.ui.ruleengine.RuleSetNameValidationTest"/>
+            <class name="io.example.qa.ui.ruleengine.RuleSetViewTest"/>
+            <class name="io.example.qa.ui.ruleengine.RuleSetEditTest"/>
+            <class name="io.example.qa.ui.ruleengine.RuleSetDeleteTest"/>
+            <class name="io.example.qa.ui.ruleengine.RulePriorityTest"/>
+            <class name="io.example.qa.ui.ruleengine.RuleSetFormStructureTest"/>
+            <class name="io.example.qa.ui.ruleengine.CountrySearchTest"/>
+        </classes>
+    </test>
+    <test name="Lead Queue">
+        <classes>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueApiCrudTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueuesTableTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueCreateTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueEditTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueDeleteTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueFilterTest"/>
+            <class name="io.example.qa.ui.leadqueue.LeadQueueLifecycleTest"/>
+        </classes>
+    </test>
+</suite>

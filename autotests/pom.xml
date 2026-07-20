@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>example</groupId>
+        <artifactId>automation-test</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>autotests</artifactId>
+    <name>CRM Dialer UI/API Autotests</name>
+
+    <properties>
+        <suiteXmlFile>testng.xml</suiteXmlFile>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>example</groupId>
+            <artifactId>data-fabrica</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.codeborne</groupId>
+            <artifactId>selenide</artifactId>
+            <version>${selenide.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>${assertj.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-testng</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-selenide</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-rest-assured</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <suiteXmlFiles>
+                        <suiteXmlFile>${suiteXmlFile}</suiteXmlFile>
+                    </suiteXmlFiles>
+                    <argLine>
+                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+                    </argLine>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.aspectj</groupId>
+                        <artifactId>aspectjweaver</artifactId>
+                        <version>${aspectj.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>${allure.maven.version}</version>
+                <configuration>
+                    <reportVersion>${allure.version}</reportVersion>
+                    <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!--
+          Run the whole Feature: Users package in parallel (one Chrome per class):
+              mvn test -Dusers
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-users.xml.
+        -->
+        <profile>
+            <id>users</id>
+            <activation>
+                <property>
+                    <name>users</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-users.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Brand package in parallel (one Chrome per class):
+              mvn test -Dbrands
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-brands.xml.
+        -->
+        <profile>
+            <id>brands</id>
+            <activation>
+                <property>
+                    <name>brands</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-brands.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Statuses package in parallel (one Chrome per class):
+              mvn test -Dstatuses
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-statuses.xml.
+        -->
+        <profile>
+            <id>statuses</id>
+            <activation>
+                <property>
+                    <name>statuses</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-statuses.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Brand → Webhooks package in parallel (one Chrome per class):
+              mvn test -Dwebhooks
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-webhooks.xml.
+        -->
+        <profile>
+            <id>webhooks</id>
+            <activation>
+                <property>
+                    <name>webhooks</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-webhooks.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Brand → VoIP Settings (SIP trunks) package in parallel (one Chrome per class):
+              mvn test -Dvoip
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-voip.xml.
+        -->
+        <profile>
+            <id>voip</id>
+            <activation>
+                <property>
+                    <name>voip</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-voip.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Brand → Brand Users (EXAMPLE-198 … EXAMPLE-242) package in parallel (one Chrome per class):
+              mvn test -Dbrandusers
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-brandusers.xml.
+        -->
+        <profile>
+            <id>brandusers</id>
+            <activation>
+                <property>
+                    <name>brandusers</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-brandusers.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Brand → Integration Settings (EXAMPLE-127 / EXAMPLE-128) package in parallel
+          (one Chrome per class):
+              mvn test -Dintegrationsettings
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-integrationsettings.xml.
+        -->
+        <profile>
+            <id>integrationsettings</id>
+            <activation>
+                <property>
+                    <name>integrationsettings</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-integrationsettings.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Lead Queue (EXAMPLE-959 + EXAMPLE-1086/1087/1088/1094/1406) package in parallel
+          (one Chrome per UI class; the API CRUD class needs no browser):
+              mvn test -Dleadqueue
+          Add -Dheadless=true for parallel CI runs. Override concurrency in testng-leadqueue.xml.
+        -->
+        <profile>
+            <id>leadqueue</id>
+            <activation>
+                <property>
+                    <name>leadqueue</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-leadqueue.xml</suiteXmlFile>
+            </properties>
+        </profile>
+        <!--
+          Run the whole Feature: Progressive Dialer Settings (EXAMPLE-2054 / EXAMPLE-2056) package:
+              mvn test -Dprogressivedialer -Dheadless=true \
+                -DbaseUrl=https://app.stage.example.com \
+                -DapiBaseUrl=https://api.stage.example.com
+          STAGE only — the feature is gated behind a backend toggle that is ON only on stage.
+        -->
+        <profile>
+            <id>progressivedialer</id>
+            <activation>
+                <property>
+                    <name>progressivedialer</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-progressivedialer.xml</suiteXmlFile>
+            </properties>
+        </profile>
+
+        <!--
+          Run the whole Feature: Notifications (EXAMPLE-1399 / EXAMPLE-1461) deterministic bell slice:
+              mvn test -Dnotifications -Dheadless=true \
+                -DbaseUrl=https://app.stage.example.com \
+                -DapiBaseUrl=https://api.stage.example.com
+          Notifications are gated by NO backend feature flag, so the suite is environment-agnostic;
+          it is run/verified against STAGE here because that is where the demo admin resolves.
+        -->
+        <profile>
+            <id>notifications</id>
+            <activation>
+                <property>
+                    <name>notifications</name>
+                </property>
+            </activation>
+            <properties>
+                <suiteXmlFile>testng-notifications.xml</suiteXmlFile>
+            </properties>
+        </profile>
+    </profiles>
+</project>

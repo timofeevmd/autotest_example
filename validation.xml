@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CRM UI P1 Validation" verbose="1">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+    </listeners>
+    <test name="P1 Validation">
+        <classes>
+            <class name="io.example.qa.ui.users.UserCreateValidationTest"/>
+            <class name="io.example.qa.ui.users.ChangePasswordValidationTest"/>
+        </classes>
+    </test>
+</suite>

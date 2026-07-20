@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CRM UI Smoke" verbose="1">
+    <listeners>
+        <listener class-name="io.example.qa.listeners.TestReportListener"/>
+    </listeners>
+    <test name="Smoke">
+        <classes>
+            <class name="io.example.qa.ui.users.UsersListTest">
+                <methods>
+                    <include name="adminViewsUsersList"/>
+                    <include name="provisionedUserAppearsInList"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
